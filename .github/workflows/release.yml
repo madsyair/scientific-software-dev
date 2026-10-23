@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build .skill archive
+        run: zip -r scientific-software-dev.skill scientific-software-dev -x '*/__pycache__/*'
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: scientific-software-dev.skill
+          generate_release_notes: true
+          body: |
+            Skill Claude untuk pengembangan pustaka R, Python, dan Julia dengan verifikasi matematis,
+            metode V-Model iteratif, agen per tahap, dan gerbang mutu G1–G8.
+
+            Pasang dengan mengunggah `scientific-software-dev.skill` lewat pengaturan skill di Claude,
+            atau salin folder `scientific-software-dev/` ke `~/.claude/skills/` untuk Claude Code.

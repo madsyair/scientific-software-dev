@@ -27,12 +27,12 @@ tests/                        # uji mandiri untuk skrip dan helper
 
 ## Memasang
 
-**Claude.ai / aplikasi Claude**: unduh `scientific-software-dev.skill` dari tab *Actions* (artefak CI) atau *Releases*, lalu unggah lewat pengaturan skill.
+**Claude.ai / aplikasi Claude**: unduh `scientific-software-dev.skill` dari halaman [Releases](https://github.com/madsyair/scientific-software-dev/releases/latest), lalu unggah lewat pengaturan skill.
 
 **Claude Code**: salin folder skill ke direktori skill Anda.
 
 ```bash
-git clone https://github.com/<pemilik>/scientific-software-dev.git
+git clone https://github.com/madsyair/scientific-software-dev.git
 cp -r scientific-software-dev/scientific-software-dev ~/.claude/skills/
 ```
 
