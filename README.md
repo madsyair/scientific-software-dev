@@ -58,3 +58,7 @@ Helper Julia (`assets/verification/verify_distribution.jl`) belum masuk CI.
 ## Lisensi
 
 MIT
+
+## Merilis versi baru
+
+Ubah isi berkas `VERSION` (mis. `0.2.0`) lalu *push* ke `main`. Workflow *Release* akan membuat tag `v0.2.0`, membangun `scientific-software-dev.skill`, dan melampirkannya ke halaman Releases.

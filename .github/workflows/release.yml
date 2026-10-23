@@ -1,8 +1,13 @@
 name: Release
 
+# A release is created when VERSION changes on main (or a v* tag is pushed).
+# The tag v<VERSION> is created by this workflow, so no local tag push is needed.
 on:
   push:
+    branches: [main]
+    paths: [VERSION]
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,10 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build .skill archive
         run: zip -r scientific-software-dev.skill scientific-software-dev -x '*/__pycache__/*'
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.v.outputs.tag }}
           files: scientific-software-dev.skill
           generate_release_notes: true
           body: |
